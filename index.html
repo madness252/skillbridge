@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillBridge | Connect by Skills</title>
+    <link rel="stylesheet" href="styles.css?v=20260408-8" />
+    <script src="app.js?v=20260408-8" defer></script>
+  </head>
+  <body>
+    <div class="background-shape shape-a"></div>
+    <div class="background-shape shape-b"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <h1 class="brand">SkillBridge</h1>
+        <nav id="main-nav" class="nav hidden">
+          <button id="nav-dashboard" class="ghost-btn" type="button">Dashboard</button>
+          <button id="nav-my-profile" class="ghost-btn" type="button">My Profile</button>
+          <button id="nav-logout" class="primary-btn" type="button">Logout</button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="auth-page" class="page active">
+          <div class="auth-layout">
+            <div class="auth-copy">
+              <p class="eyebrow">Build Your Circle</p>
+              <h2>Connect with people who can teach what you want to learn.</h2>
+              <p>
+                Find collaborators across web dev, design, music, and more.
+                Start a skill session in one click.
+              </p>
+              <div class="demo-tip">
+                Demo login: <strong>demo@skillbridge.dev</strong> /
+                <strong>demo123</strong>
+              </div>
+            </div>
+
+            <div class="card auth-card">
+              <div class="auth-tabs">
+                <button id="show-login" class="tab-btn active" type="button">Login</button>
+                <button id="show-signup" class="tab-btn" type="button">Sign Up</button>
+              </div>
+
+              <form id="login-form" class="auth-form active">
+                <label for="login-email">Email</label>
+                <input id="login-email" type="email" placeholder="you@example.com" required />
+
+                <label for="login-password">Password</label>
+                <input
+                  id="login-password"
+                  type="password"
+                  placeholder="Minimum 6 characters"
+                  required
+                />
+
+                <button class="primary-btn full" type="submit">Login</button>
+              </form>
+
+              <form id="signup-form" class="auth-form">
+                <label for="signup-name">Name</label>
+                <input id="signup-name" type="text" placeholder="Your full name" required />
+
+                <label for="signup-email">Email</label>
+                <input id="signup-email" type="email" placeholder="you@example.com" required />
+
+                <label for="signup-password">Password</label>
+                <input
+                  id="signup-password"
+                  type="password"
+                  placeholder="Minimum 6 characters"
+                  required
+                />
+
+                <label for="signup-skills">Skills (comma separated)</label>
+                <input
+                  id="signup-skills"
+                  type="text"
+                  placeholder="Web Dev, UI Design, Guitar"
+                  required
+                />
+
+                <button class="primary-btn full" type="submit">Create Account</button>
+              </form>
+
+              <div class="quick-actions">
+                <button id="quick-demo-login" class="ghost-btn full" type="button">
+                  Continue as Demo
+                </button>
+                <button id="reset-demo-data" class="ghost-btn full" type="button">
+                  Reset Demo Data
+                </button>
+              </div>
+
+              <p id="auth-message" class="message" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="dashboard-page" class="page">
+          <div class="section-header">
+            <p class="eyebrow">Skills Directory</p>
+            <h2>Find people to learn from and collaborate with</h2>
+            <p id="welcome-text"></p>
+            <p id="presence-note" class="presence-note"></p>
+          </div>
+          <div class="dashboard-toolbar">
+            <button id="activate-demo-users" class="ghost-btn" type="button">
+              Show 2 Active Users (Presentation)
+            </button>
+            <p id="dashboard-status" class="message" aria-live="polite"></p>
+          </div>
+          <div id="user-grid" class="user-grid"></div>
+        </section>
+
+        <section id="profile-page" class="page">
+          <button id="back-to-dashboard" class="ghost-btn top-action" type="button">
+            Back to Directory
+          </button>
+          <div id="profile-card" class="card profile-card"></div>
+        </section>
+
+        <section id="session-page" class="page">
+          <button id="back-to-profile" class="ghost-btn top-action" type="button">
+            Back to Profile
+          </button>
+
+          <div class="session-layout">
+            <div class="card session-info">
+              <p class="eyebrow">Session Room</p>
+              <h2 id="session-title">Start learning together</h2>
+              <p>
+                Launch a quick video call and use the chat to share links, notes,
+                and action items.
+              </p>
+              <div class="session-actions">
+                <button id="open-meet" class="primary-btn" type="button">
+                  Open Google Meet
+                </button>
+                <button id="share-meet-link" class="ghost-btn" type="button">
+                  Share Meet Link In Chat
+                </button>
+                <label for="generated-meet-link">Paste generated Meet room link</label>
+                <input
+                  id="generated-meet-link"
+                  type="url"
+                  placeholder="https://meet.google.com/abc-defg-hij"
+                />
+                <div class="action-row">
+                  <button id="save-meet-link" class="ghost-btn" type="button">
+                    Save and Share Exact Link
+                  </button>
+                  <button id="copy-meet-link" class="ghost-btn" type="button">
+                    Copy Saved Link
+                  </button>
+                </div>
+                <a
+                  id="meet-fallback-link"
+                  class="text-link"
+                  href="https://meet.google.com/new"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Meet In New Tab
+                </a>
+                <a
+                  id="active-meet-link"
+                  class="text-link hidden"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Current Session Meet Link
+                </a>
+                <p class="session-tip">
+                  Meet creates the exact room URL in Google tab. Paste that URL here to share with
+                  the selected skill holder.
+                </p>
+                <p id="meet-status" class="message" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="card chat-panel">
+              <div class="chat-header">
+                <h3>Discussion Chat</h3>
+                <p>Use this space for notes, links, and coordination.</p>
+              </div>
+              <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+              <form id="chat-form" class="chat-form">
+                <input
+                  id="chat-input"
+                  type="text"
+                  placeholder="Write a message..."
+                  maxlength="220"
+                  required
+                />
+                <button class="primary-btn" type="submit">Send</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
